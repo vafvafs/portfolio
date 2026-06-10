@@ -15,7 +15,7 @@
                     <p><span class="text-fuchsia-400">"role"</span>: <span class="text-cyan-300">"{{ $profile->headline }}"</span>,</p>
                     <p><span class="text-fuchsia-400">"status"</span>: <span class="text-green-400">"{{ $profile->available_for_work ? 'available' : 'busy' }}"</span>,</p>
                     <p class="pt-2"><span class="text-fuchsia-400">"bio"</span>: [</p>
-                    @foreach (preg_split('/\n\s*\n/', trim($profile->bio)) as $paragraph)
+                    @foreach (preg_split('/\n\s*\n/', trim($profile->bio ?? '')) as $paragraph)
                         <p class="pl-4 text-slate-300">"{{ $paragraph }}",</p>
                     @endforeach
                     <p>]</p>

@@ -173,9 +173,9 @@ On the **web service** → **Variables**, add:
 | `APP_KEY` | Run locally: `php artisan key:generate --show` and paste |
 | `APP_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
 | `LOG_CHANNEL` | `stderr` |
-| `SESSION_DRIVER` | `database` |
-| `CACHE_STORE` | `database` |
-| `QUEUE_CONNECTION` | `database` |
+| `SESSION_DRIVER` | `file` (set automatically by `scripts/railway-start.sh` if omitted) |
+| `CACHE_STORE` | `file` |
+| `QUEUE_CONNECTION` | `sync` |
 | `AI_PROVIDER` | `groq` |
 | `GROQ_API_KEY` | your Groq key |
 
@@ -201,7 +201,7 @@ Your site should now show your profile, projects, and skills.
 |---------|-----|
 | Build fails during "Build image" | Push the latest code (working root `Dockerfile` for Railway). In Railway → service **Settings** → set builder to **Dockerfile** if needed. |
 | Healthcheck failure | **Remove** any custom start command in Railway → **Settings** → **Deploy** → **Custom Start Command** (leave empty). The `Dockerfile` / `railway.toml` runs `bash scripts/railway-start.sh`. Confirm `APP_KEY` and all `DB_*` vars are set. |
-| 500 error | Check **Deploy logs**; confirm `APP_KEY` is set |
+| 500 error | Check **Deploy logs**. Common causes: missing `APP_KEY`, empty `profiles` table, or `SESSION_DRIVER=database` without a `sessions` table. The start script forces `file` session/cache drivers. Run `php artisan db:seed --force` in Railway shell if needed. |
 | Empty site / 404 profile | Run `php artisan db:seed --force` in Railway shell |
 | Chat not working | Add `GROQ_API_KEY` in Variables |
 | CSS missing | Build must finish `npm run build` — check build logs |

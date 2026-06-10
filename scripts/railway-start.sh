@@ -8,8 +8,14 @@ if [ -z "${APP_KEY:-}" ]; then
     exit 1
 fi
 
+# File drivers avoid 500s when sessions/cache tables are missing or misconfigured
+export SESSION_DRIVER=file
+export CACHE_STORE=file
+export QUEUE_CONNECTION=sync
+
 php artisan package:discover --ansi
 php artisan migrate --force
+php artisan db:seed --force
 
 echo "==> Starting PHP server..."
 exec php artisan serve --host=0.0.0.0 --port="${PORT:-8000}"
