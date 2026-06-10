@@ -12,7 +12,8 @@ RUN npm run build
 FROM composer:2.8 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+# --no-scripts: artisan is not copied yet; package:discover runs at container start
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs --no-scripts
 
 FROM php:8.3-cli-bookworm
 WORKDIR /app
