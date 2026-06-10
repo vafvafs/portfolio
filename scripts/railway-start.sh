@@ -16,6 +16,7 @@ export QUEUE_CONNECTION=sync
 php artisan package:discover --ansi
 php artisan migrate --force
 php artisan db:seed --force
+php scripts/railway-preflight.php
 
 echo "==> Starting PHP server..."
 exec php artisan serve --host=0.0.0.0 --port="${PORT:-8000}"
