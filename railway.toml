@@ -3,6 +3,8 @@ builder = "dockerfile"
 dockerfilePath = "Dockerfile"
 
 [deploy]
+# Must match Dockerfile CMD — do NOT set a different custom start command in the Railway dashboard
+startCommand = "bash scripts/railway-start.sh"
 healthcheckPath = "/up"
 healthcheckTimeout = 300
 restartPolicyType = "on_failure"

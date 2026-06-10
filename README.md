@@ -200,6 +200,7 @@ Your site should now show your profile, projects, and skills.
 | Problem | Fix |
 |---------|-----|
 | Build fails during "Build image" | Push the latest code (working root `Dockerfile` for Railway). In Railway → service **Settings** → set builder to **Dockerfile** if needed. |
+| Healthcheck failure | **Remove** any custom start command in Railway → **Settings** → **Deploy** → **Custom Start Command** (leave empty). The `Dockerfile` / `railway.toml` runs `bash scripts/railway-start.sh`. Confirm `APP_KEY` and all `DB_*` vars are set. |
 | 500 error | Check **Deploy logs**; confirm `APP_KEY` is set |
 | Empty site / 404 profile | Run `php artisan db:seed --force` in Railway shell |
 | Chat not working | Add `GROQ_API_KEY` in Variables |

@@ -32,7 +32,10 @@ COPY --from=vendor /app/vendor ./vendor
 COPY --from=assets /app/public/build ./public/build
 COPY . .
 
-RUN chmod +x scripts/railway-start.sh
+RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache \
+    && chmod +x scripts/railway-start.sh \
+    && APP_KEY=base64:dGVtcG9yYXJ5a2V5Zm9yYnVpbGQ= php artisan package:discover --ansi
 
 ENV PORT=8000
 EXPOSE 8000
