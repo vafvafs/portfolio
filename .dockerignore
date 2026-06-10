@@ -11,5 +11,7 @@ bootstrap/cache/*.php
 tests
 .phpunit.result.cache
 README.md
-railway.toml
 Dockerfile.render
+render.yaml
+storage/cacert.pem
+.gitignore

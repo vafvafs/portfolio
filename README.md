@@ -199,7 +199,7 @@ Your site should now show your profile, projects, and skills.
 
 | Problem | Fix |
 |---------|-----|
-| Build fails: `docker/start.sh not found` | Railway was using `Dockerfile` (for Render). This repo uses **Nixpacks** — ensure there is no root `Dockerfile`, only `Dockerfile.render`. Push latest code and redeploy. |
+| Build fails during "Build image" | Push the latest code (working root `Dockerfile` for Railway). In Railway → service **Settings** → set builder to **Dockerfile** if needed. |
 | 500 error | Check **Deploy logs**; confirm `APP_KEY` is set |
 | Empty site / 404 profile | Run `php artisan db:seed --force` in Railway shell |
 | Chat not working | Add `GROQ_API_KEY` in Variables |
