@@ -12,22 +12,24 @@ class PortfolioSeeder extends Seeder
 {
     public function run(): void
     {
-        Profile::query()->create([
-            'name' => 'Paul Vincent Vaflor',
-            'headline' => 'Full-Stack Developer',
-            'tagline' => 'I build fast, accessible web apps with Laravel & modern frontends.',
-            'bio' => 'I am a developer passionate about clean code, thoughtful UX, and shipping products that solve real problems. When I am not coding, you will find me learning new tools, contributing to open source, or exploring coffee shops.',
-            'email' => 'vaflor159@gmail.com',
-            'phone' => '09054340404',
-            'location' => 'Mabolo Cebu City, Philippines',
-            'avatar' => 'images/paul.jpeg',
-            'resume_url' => null,
-            'github_url' => 'https://github.com/vafvafs',
-            'linkedin_url' => 'https://linkedin.com/in/yourusername',
-            'twitter_url' => null,
-            'website_url' => null,
-            'available_for_work' => true,
-        ]);
+        Profile::query()->updateOrCreate(
+            ['email' => 'vaflor159@gmail.com'],
+            [
+                'name' => 'Paul Vincent Vaflor',
+                'headline' => 'Full-Stack Developer',
+                'tagline' => 'I build fast, accessible web apps with Laravel & modern frontends.',
+                'bio' => 'I am a developer passionate about clean code, thoughtful UX, and shipping products that solve real problems. When I am not coding, you will find me learning new tools, contributing to open source, or exploring coffee shops.',
+                'phone' => '09054340404',
+                'location' => 'Mabolo Cebu City, Philippines',
+                'avatar' => 'images/paul.jpeg',
+                'resume_url' => null,
+                'github_url' => 'https://github.com/vafvafs',
+                'linkedin_url' => 'https://linkedin.com/in/yourusername',
+                'twitter_url' => null,
+                'website_url' => null,
+                'available_for_work' => true,
+            ]
+        );
 
         $projects = [
             [
@@ -66,7 +68,10 @@ class PortfolioSeeder extends Seeder
         ];
 
         foreach ($projects as $project) {
-            Project::query()->create($project);
+            Project::query()->updateOrCreate(
+                ['slug' => $project['slug']],
+                $project
+            );
         }
 
         $skills = [
@@ -80,25 +85,36 @@ class PortfolioSeeder extends Seeder
         ];
 
         foreach ($skills as $skill) {
-            Skill::query()->create($skill);
+            Skill::query()->updateOrCreate(
+                ['name' => $skill['name']],
+                $skill
+            );
         }
 
-        Experience::query()->create([
-            'company' => 'Tech Company Inc.',
-            'role' => 'Full-Stack Developer',
-            'period' => '2023 — Present',
-            'description' => 'Shipped Laravel features for internal tools, improved API response times by 40%, and mentored junior developers on code reviews.',
-            'is_current' => true,
-            'sort_order' => 1,
-        ]);
+        $experiences = [
+            [
+                'company' => 'Tech Company Inc.',
+                'role' => 'Full-Stack Developer',
+                'period' => '2023 — Present',
+                'description' => 'Shipped Laravel features for internal tools, improved API response times by 40%, and mentored junior developers on code reviews.',
+                'is_current' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'company' => 'Startup Labs',
+                'role' => 'Junior Web Developer',
+                'period' => '2021 — 2023',
+                'description' => 'Built customer-facing dashboards, integrated payment gateways, and maintained MySQL schemas with zero-downtime migrations.',
+                'is_current' => false,
+                'sort_order' => 2,
+            ],
+        ];
 
-        Experience::query()->create([
-            'company' => 'Startup Labs',
-            'role' => 'Junior Web Developer',
-            'period' => '2021 — 2023',
-            'description' => 'Built customer-facing dashboards, integrated payment gateways, and maintained MySQL schemas with zero-downtime migrations.',
-            'is_current' => false,
-            'sort_order' => 2,
-        ]);
+        foreach ($experiences as $experience) {
+            Experience::query()->updateOrCreate(
+                ['company' => $experience['company'], 'role' => $experience['role']],
+                $experience
+            );
+        }
     }
 }
