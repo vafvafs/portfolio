@@ -115,17 +115,109 @@ Works out of the box with basic answers from your database. Set `AI_PROVIDER=loc
 
 The AI reads live data from MySQL — when you update your profile or projects, chat answers update automatically.
 
-## Deployment
+## Deploy on Railway (recommended)
 
-**Recommended:** [Railway](https://railway.app), [Render](https://render.com), or a **VPS** (Nginx + PHP-FPM). Laravel is a long-running PHP app; **Vercel is not ideal** for standard Laravel (no persistent PHP server).
+Railway fits this project: PHP + MySQL + contact form + AI chat.
 
-### Railway / Render
+### Step 1 — Push code to GitHub
 
-1. Push this repo to GitHub.
-2. Add a MySQL database service and link `DB_*` env vars (or use `render.yaml`).
-3. Set `APP_KEY`, `APP_URL`, `APP_ENV=production`, `APP_DEBUG=false`.
-4. Build: `composer install --no-dev && npm ci && npm run build`
-5. Deploy command runs migrations (see `Procfile` / `render.yaml`).
+```bash
+git init
+git add .
+git commit -m "Portfolio ready for Railway"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/portfolio.git
+git push -u origin main
+```
+
+### Step 2 — Create Railway project
+
+1. Go to [railway.app](https://railway.app) and sign in with GitHub.
+2. Click **New Project** → **Deploy from GitHub repo**.
+3. Select your `portfolio` repository.
+
+Railway reads `railway.toml` and runs:
+
+- **Build:** `composer install`, `npm ci`, `npm run build`
+- **Start:** migrations + `php artisan serve`
+
+### Step 3 — Add MySQL database
+
+1. In your Railway project, click **+ New** → **Database** → **MySQL**.
+2. Wait until the MySQL service shows **Active**.
+
+### Step 4 — Link database to your web service
+
+1. Click your **web service** (the Laravel app, not MySQL).
+2. Open **Variables** → **New variable** → **Add variable reference** (or raw vars):
+
+| Variable | Value in Railway |
+|----------|------------------|
+| `DB_CONNECTION` | `mysql` |
+| `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
+| `DB_PORT` | `${{MySQL.MYSQLPORT}}` |
+| `DB_DATABASE` | `${{MySQL.MYSQLDATABASE}}` |
+| `DB_USERNAME` | `${{MySQL.MYSQLUSER}}` |
+| `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
+
+Replace `MySQL` with your MySQL service name if you renamed it.
+
+### Step 5 — Set app environment variables
+
+On the **web service** → **Variables**, add:
+
+| Variable | Value |
+|----------|--------|
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+| `APP_KEY` | Run locally: `php artisan key:generate --show` and paste |
+| `APP_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` |
+| `LOG_CHANNEL` | `stderr` |
+| `SESSION_DRIVER` | `database` |
+| `CACHE_STORE` | `database` |
+| `QUEUE_CONNECTION` | `database` |
+| `AI_PROVIDER` | `groq` |
+| `GROQ_API_KEY` | your Groq key |
+
+### Step 6 — Public URL
+
+1. Web service → **Settings** → **Networking** → **Generate domain**.
+2. Railway redeploys; open the `*.up.railway.app` URL.
+
+### Step 7 — Seed your portfolio data (first time only)
+
+1. Web service → **Settings** → open **Railway Shell** (or use CLI).
+2. Run:
+
+```bash
+php artisan db:seed --force
+```
+
+Your site should now show your profile, projects, and skills.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| 500 error | Check **Deploy logs**; confirm `APP_KEY` is set |
+| Empty site / 404 profile | Run `php artisan db:seed --force` in Railway shell |
+| Chat not working | Add `GROQ_API_KEY` in Variables |
+| CSS missing | Build must finish `npm run build` — check build logs |
+| DB connection failed | Verify `DB_*` vars reference the MySQL service name |
+
+### Railway CLI (optional)
+
+```bash
+npm i -g @railway/cli
+railway login
+railway link
+railway up
+railway run php artisan db:seed --force
+```
+
+## Other deployment options
+
+**Render** (Docker) or a **VPS** also work. **Vercel is not suitable** for this Laravel + MySQL app without a full rewrite.
 
 ### VPS (summary)
 

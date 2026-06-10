@@ -1,0 +1,9 @@
+[build]
+builder = "nixpacks"
+buildCommand = "composer install --no-dev --optimize-autoloader --no-interaction && npm ci && npm run build"
+
+[deploy]
+startCommand = "bash scripts/railway-start.sh"
+healthcheckPath = "/up"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
