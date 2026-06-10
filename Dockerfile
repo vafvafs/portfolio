@@ -15,7 +15,7 @@ COPY composer.json composer.lock ./
 # --no-scripts: artisan is not copied yet; package:discover runs at container start
 RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs --no-scripts
 
-FROM php:8.3-cli-bookworm
+FROM php:8.4-cli-bookworm
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
